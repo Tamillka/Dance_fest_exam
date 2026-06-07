@@ -1,0 +1,42 @@
+*{
+    transition: all 1s ease-out;
+}
+
+body{
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+.logo{
+    width: 100px;
+    height: auto;
+}
+.navbar {
+    box-shadow: 0 .2rem 1rem #7d57b1;
+}
+.navbar-brand:hover {
+    color: #7d57b1 !important;
+}
+
+.navbar-brand {
+    color: #250947 !important;
+    font-weight: 500;
+}
+
+.btn-login {
+    border-color: #7d57b1;
+    color: #7d57b1;
+    font-weight: 400;
+}
+
+.btn-login:hover {
+    background-color: #7d57b1;
+    border-color: #7d57b1;
+    color: white;
+    font-weight: 500;
+}
