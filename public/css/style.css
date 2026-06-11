@@ -17,7 +17,7 @@ html{
     height: auto;
 }
 .navbar {
-    box-shadow: 0 .2rem 1rem #7d57b1;
+    box-shadow: 0 .1rem 1rem #7d57b1;
 }
 .navbar-brand:hover {
     color: #7d57b1 !important;
@@ -28,15 +28,244 @@ html{
     font-weight: 500;
 }
 
-.btn-login {
+.btn-login, .btn-apply, .btn-second {
     border-color: #7d57b1;
     color: #7d57b1;
     font-weight: 400;
 }
 
-.btn-login:hover {
+.btn-login:hover, .btn-apply:hover, .btn-second:hover, .btn-login:focus, .btn-login-active{
     background-color: #7d57b1;
     border-color: #7d57b1;
     color: white;
     font-weight: 500;
+}
+
+.event-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.event-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(95,59,140,0.2);
+}
+
+.event-image {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #5f3b8c;
+    font-weight: 700;
+    margin-bottom: .5rem;
+    font-size: 1.4rem;
+}
+
+.event-info {
+    color: #666;
+    margin-bottom: .5rem;
+    font-weight: bolder;
+}
+.event-info i{
+    color: #250947;
+}
+
+.btn-event {
+    background-color: #7d57b1 !important;
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+
+.btn-event:hover {
+    background-color: #5f3b8c !important;
+    color: white !important;
+}
+
+.event-filter {
+    background-color: #f7f3fbc2;
+    border: 1px solid #e2d4f0;
+    border-radius: 10px;
+    padding: 15px 10px;
+    font-size: 1.1rem;
+}
+.event-filter input, .event-filter select{
+    font-size: 1.1rem;
+}
+
+.event-filter .form-label {
+    color: #5f3b8c;
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+.event-filter .form-control,
+.event-filter .form-select {
+    border-radius: 10px;
+}
+
+.event-filter .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.event-show {
+    margin-top: 1rem;
+}
+
+.event-show-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(95, 59, 140, 0.18);
+}
+
+.event-show-info {
+    background-color: #f7f3fb;
+    border: 1px solid #e2d4f0;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.event-show-info h1 {
+    color: #5f3b8c;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.event-category {
+    display: inline-block;
+    background-color: #e7d8f5d6;
+    color: #250947;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.event-detail {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.event-detail i {
+    color: #5f3b8c;
+}
+
+.event-description {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.event-description h2 {
+    color: #5f3b8c;
+    font-weight: 600;
+}
+
+
+.apply-page {
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+.apply-event-card,
+.apply-form-card {
+    height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(95, 59, 140, 0.14);
+    background-color: white;
+}
+
+.apply-event-card {
+    background-color: #f7f3fb;
+    border: 1px solid #e2d4f0e8;
+}
+
+.apply-event-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.apply-event-content {
+    padding: 24px;
+}
+
+.apply-event-content h2 {
+    color: #5f3b8c;
+    font-weight: 700;
+    margin: .5rem 0;
+}
+
+.apply-event-content p {
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.apply-event-content i {
+    color: #5f3b8c;
+}
+
+.apply-form-card {
+    padding: 24px 32px;
+}
+
+.apply-form-card h1 {
+    color: #5f3b8c;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.apply-subtitle {
+    color: #777;
+    margin-bottom: 28px;
+    font-style: italic;
+}
+
+.apply-form-card .form-label {
+    color: #5f3b8c;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.apply-form-card .form-control {
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.apply-form-card .form-control:focus {
+    border-color: #7d57b1;
+    box-shadow: 0 0 0 0.2rem rgba(125, 87, 177, 0.18);
+}
+
+.toast-message {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    z-index: 3;
+    font-size: 1.1rem;
+}
+
+.success-message {
+    background-color: #2bbc4d;
+}
+
+.error-message {
+    background-color: #dc3545;
 }

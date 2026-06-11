@@ -1,8 +1,17 @@
-<div class="card mb-3 shadow-sm">
-    <div class="card-body">
-        <h5 class="card-title">{{ $event->title }}</h5>
-        <p class="card-text"><small class="text-muted">{{ $event->event_date->format('d M Y') }} |
-                {{ $event->location }}</small></p>
-        <a href="{{ route('events.show', $event->id) }}" class="btn btn-primary">Skatīt vairāk</a>
+<div class="card event-card h-100">
+    <img src="{{ $event->image_url }}" class="card-img-top event-image" alt="{{ $event->name }}">
+
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ $event->name }}</h5>
+
+        <p class="event-info">
+            <i class="fa-solid fa-calendar-days"></i> {{ $event->event_date->format('d.m.Y') }} | <i
+                class="fa-solid fa-map-pin"></i> {{ $event->location }}
+        </p>
+        <div class="event-buttons d-flex justify-content-between gap-2 align-items-center">
+            <a href="#" class="btn btn-event mt-auto"> Pieteikties</a>
+            <a href="{{ route('events.show', $event->id) }}" class="btn btn-apply btn-outline-primary">Skatīt vairāk <i
+                    class="fa-solid fa-plus"></i></a>
+        </div>
     </div>
 </div>

@@ -11,10 +11,35 @@ class EventController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $events = Event::all();
-        return view('events.index', compact('events'));
+    public function index(Request $request){
+        $query = Event::with('category');
+
+        if ($request->filled('category')) {
+            $query->where('event_category_id', $request->category);
+        }
+
+        if ($request->filled('date_from')) {
+            $query->whereDate('event_date', '>=', $request->date_from);
+        }
+
+        if ($request->filled('date_to')) {
+            $query->whereDate('event_date', '<=', $request->date_to);
+        }
+
+        match ($request->sort) {
+            'newest' => $query->orderBy('created_at', 'desc'),
+            'oldest' => $query->orderBy('created_at', 'asc'),
+            'az' => $query->orderBy('name', 'asc'),
+            'za' => $query->orderBy('name', 'desc'),
+            'date_asc' => $query->orderBy('event_date', 'asc'),
+            'date_desc' => $query->orderBy('event_date', 'desc'),
+            default => $query->orderBy('created_at', 'desc'),
+        };
+
+        return view('events.index', [
+            'events' => $query->get(),
+            'categories' => EventCategory::all(),
+        ]);
     }
 
     /**
