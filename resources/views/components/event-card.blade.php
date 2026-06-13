@@ -9,7 +9,14 @@
                 class="fa-solid fa-map-pin"></i> {{ $event->location }}
         </p>
         <div class="event-buttons d-flex justify-content-between gap-2 align-items-center">
-            <a href="#" class="btn btn-event mt-auto"> Pieteikties</a>
+            @auth
+                <a href="{{ route('applications.create', $event->id) }}" class="btn btn-event mt-auto"> Pieteikties</a>
+            @endauth
+            @guest
+                <a href="{{ route('login') }}" class="btn btn-event btn-outline-primary">
+                    Ielogoties, lai pieteiktos
+                </a>
+            @endguest
             <a href="{{ route('events.show', $event->id) }}" class="btn btn-apply btn-outline-primary">Skatīt vairāk <i
                     class="fa-solid fa-plus"></i></a>
         </div>

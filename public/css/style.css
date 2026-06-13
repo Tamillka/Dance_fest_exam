@@ -33,6 +33,11 @@ html{
     color: #7d57b1;
     font-weight: 400;
 }
+.btn-outline-primary:active {
+    background-color: #7d57b1 !important;
+    border-color: #7d57b1 !important;
+    color: white !important;
+}
 
 .btn-login:hover, .btn-apply:hover, .btn-second:hover, .btn-login:focus, .btn-login-active{
     background-color: #7d57b1;
@@ -80,6 +85,7 @@ html{
     color: white;
     border: none;
     font-weight: 500;
+    border-radius: 10px;
 }
 
 .btn-event:hover {
@@ -268,4 +274,182 @@ html{
 
 .error-message {
     background-color: #dc3545;
+}
+
+/*LOGIN*/
+.auth-wrapper {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px 30px;
+    box-shadow: 0 10px 30px rgba(95, 59, 140, 0.15);
+    border: 1px solid #e2d4f0;
+}
+.register-card{
+    padding: 10px 30px;
+}
+
+.auth-logo {
+    width: 120px;
+    display: block;
+    margin: 0 auto auto;
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #5f3b8c;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.auth-card .form-label {
+    color: #5f3b8c;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.auth-card .form-control {
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.auth-card .form-control:focus {
+    border-color: #7d57b1;
+    box-shadow: 0 0 0 .2rem rgba(125, 87, 177, .15);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-weight: 600;
+}
+
+.auth-footer a {
+    color: #7d57b1;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    color: #5f3b8c;
+}
+
+/*Applications*/
+
+.page-title {
+    color: #5f3b8c;
+    font-weight: 700;
+}
+
+.applications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.application-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+     background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #fbf8ff 100%
+    );
+    border: 1px solid #f3eafde8;
+    border-radius: 18px;
+    padding: 18px 24px;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 18px rgba(95, 59, 140, 0.12);
+}
+
+.application-card h4 {
+    color: #5f3b8c;
+    font-weight: 700;
+}
+
+.application-card p {
+    margin-bottom: 8px;
+    color: #777;
+    font-weight: 500;
+}
+
+.application-card i {
+    color: #5f3b8c;
+}
+.link{
+    text-decoration: none;
+    color: #370b74;
+    font-weight: 600;
+    font-style: italic;
+}
+.link:hover{
+    text-decoration: underline;
+}
+
+.application-status {
+    text-align: right;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.status-new {
+    background: #eadbfa;
+    color: #250464;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.btn-outline-purple {
+    border: 1px solid #7d57b1;
+    color: #7d57b1;
+}
+
+.btn-outline-purple:hover {
+    background: #7d57b1;
+    color: white;
+}
+
+.empty-applications {
+    text-align: center;
+    background: #f7f3fb;
+    border: 1px solid #e2d4f0;
+    border-radius: 18px;
+    padding: 50px;
+}
+
+.empty-applications i {
+    font-size: 3rem;
+    color: #7d57b1;
+    margin-bottom: 15px;
 }

@@ -38,4 +38,11 @@ class User extends Authenticatable
     public function applications(){
         return $this->hasMany(Application::class, 'user_id');
     }
+
+    public function isAdmin(): bool{
+        return $this->role->name === 'admin';
+    }
+    public function isRegularUser() {
+        return $this->role->name === 'user';
+    }
 }

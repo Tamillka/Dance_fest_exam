@@ -38,9 +38,16 @@
                     </p>
 
                     @if($event->is_registration_open)
-                        <a href="{{ route('applications.create', $event->id) }}" class="btn btn-event mt-3">
-                            Piesaki dejotājus
-                        </a>
+                        @auth
+                            <a href="{{ route('applications.create', $event->id) }}" class="btn btn-event mt-3">
+                                Piesaki dejotājus
+                            </a>
+                        @endauth
+                        @guest
+                            <a href="{{ route('login') }}" class="btn btn-event btn-outline-primary mt-3">
+                                Ielogoties, lai pieteiktos
+                            </a>
+                        @endguest
                     @else
                         <button class="btn btn-secondary mt-3" disabled>
                             Reģistrācija slēgta

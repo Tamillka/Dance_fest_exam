@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Application;
 use App\Models\Event;
 use App\Models\ApplicationStatus;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class ApplicationController extends Controller
 {
@@ -14,9 +16,26 @@ class ApplicationController extends Controller
      */
     public function index()
     {
-        //
+        $applications = Application::with(['event.category', 'status'])
+        ->where('user_id', Auth::id())
+        ->latest()
+        ->get();
+
+        return view('applications.index', compact('applications'));
     }
 
+    public function adminIndex()
+    {
+        $applications = Application::with([
+            'event.category',
+            'status',
+            'user'
+        ])
+            ->latest()
+            ->get();
+
+        return view('admin.applications.index', compact('applications'));
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -37,9 +56,27 @@ class ApplicationController extends Controller
         ]);
 
         $status = ApplicationStatus::where('name', 'new')->first();
+         if ($event->event_date->isPast()) {
+
+            return redirect()
+                ->route('events.show', $event)
+                ->with('error', 'Event already happened.');
+        }
+        
+         if (!$event->is_registration_open) {
+            return redirect()
+                ->route('events.show', $event)
+                ->with('error', 'Registrations for this event are closed.');
+        }
+
+         if ($event->applications()->where('user_id', Auth::id())->exists()) {
+            return redirect()
+                ->route('events.show', $event)
+                ->with('error', 'You have already applied for this event.');
+        }
         try {
             Application::create([
-                'user_id' => 1, // потом auth()->id()
+                'user_id' => Auth::id(),
                 'event_id' => $event->id,
                 'application_status_id' => $status->id,
                 'team_name' => $validated['team_name'],

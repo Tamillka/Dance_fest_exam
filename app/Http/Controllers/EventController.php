@@ -5,9 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Event;
 use App\Models\EventCategory;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Controller;
 
 class EventController extends Controller
 {
+    public function __construct(){
+        $this->middleware('auth')->except(['index', 'show']);
+    }
     /**
      * Display a listing of the resource.
      */
@@ -47,6 +52,9 @@ class EventController extends Controller
      */
     public function create()
     {
+        if (request()->user()->cannot('create', Event::class)) {
+            abort(403, 'Jums nav pieejas šai darbībai!');
+        }
         $categories = EventCategory::all();
         return view('events.create', compact('categories'));
     }
@@ -65,10 +73,13 @@ class EventController extends Controller
             'is_registration_open' => 'required|boolean',
             'event_category_id' => 'required|exists:event_categories,id',
         ]);
+        if (request()->user()->cannot('create', Event::class)) {
+            abort(403, 'Jums nav pieejas šai darbībai!');
+        }
 
         Event::create([...$validated]);
 
-        return redirect()->route('events.index')->with('success', 'Event created successfully!');
+        return redirect()->route('events.index')->with('success', 'Pasākums veiksmīgi izveidots!');
     }
 
     /**
@@ -86,6 +97,9 @@ class EventController extends Controller
     public function edit(string $id)
     {
         $event = Event::findOrFail($id);
+        if (request()->user()->cannot('update', $event)) {
+            abort(403, 'Jums nav pieejas šai darbībai!');
+        }
         $categories = EventCategory::all();
         return view('events.edit', compact('event', 'categories'));
     }
@@ -106,9 +120,12 @@ class EventController extends Controller
             'event_category_id' => 'required|exists:event_categories,id',
         ]);
 
+        if (request()->user()->cannot('update', $event)) {
+            abort(403, 'Jums nav pieejas šai darbībai!');
+        }
         $event->update($validated);
 
-        return redirect()->route('events.index')->with('success', 'Event updated successfully!');
+        return redirect()->route('events.index')->with('success', 'Pasākums veiksmīgi atjaunināts!');
     }
 
     /**
@@ -117,6 +134,9 @@ class EventController extends Controller
     public function destroy(string $id)
     {
         $event = Event::findOrFail($id);
+        if (request()->user()->cannot('delete', $event)) {
+            abort(403, 'Jums nav pieejas šai darbībai!');
+        }
         $event->delete();
         return redirect()->route('events.index')
             ->with('success', 'Event deleted successfully!');
