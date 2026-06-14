@@ -1,5 +1,5 @@
 @if(session('success'))
-    <div class="toast-message">
+    <div class="toast-message success-message">
         <i class="fa-solid fa-circle-check me-2"></i>
         {{ session('success') }}
     </div>

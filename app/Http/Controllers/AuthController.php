@@ -45,9 +45,16 @@ class AuthController extends Controller{
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended(route('events.index'));
-        }
 
+            /** @var \App\Models\User $user */
+            $user = Auth::user();
+
+            if ($user->isAdmin()) {
+                return redirect()->route('admin.events.index');
+            }
+
+            return redirect()->route('events.index');
+        }
         return back()
             ->withErrors([
                 'auth' => 'Invalid email or password.',])

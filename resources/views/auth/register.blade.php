@@ -1,14 +1,14 @@
 <x-layout>
     <x-slot name="title">
-        Reģistrācija
+        {{ __('messages.login_register.register') }}
     </x-slot>
 
     <div class="auth-wrapper">
         <div class="auth-card register-card ">
             <img src="{{ asset('images/Dancelogo.png') }}" alt="Dance Fest" class="auth-logo register-logo">
-            <h2>Izveidot kontu</h2>
+            <h2>{{ __('messages.login_register.create_account') }}</h2>
             <p class="auth-subtitle">
-                Pievienojieties Dance Fest kopienai
+                {{ __('messages.login_register.become_part') }}
             </p>
 
             <form action="{{ route('register') }}" method="POST">
@@ -17,7 +17,7 @@
                 <div class="mb-3">
                     <label class="form-label">
                         <i class="fa-solid fa-user me-2"></i>
-                        Lietotājvārds
+                        {{ __('messages.login_register.username') }}
                     </label>
                     <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
 
@@ -29,7 +29,7 @@
                 <div class="mb-3">
                     <label class="form-label">
                         <i class="fa-solid fa-envelope me-2"></i>
-                        E-pasts
+                        {{ __('messages.login_register.email') }}
                     </label>
                     <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
 
@@ -41,7 +41,7 @@
                 <div class="mb-3">
                     <label class="form-label">
                         <i class="fa-solid fa-lock me-2"></i>
-                        Parole
+                        {{ __('messages.login_register.password') }}
                     </label>
                     <input type="password" name="password" class="form-control" required>
                     @error('password')
@@ -52,20 +52,20 @@
                 <div class="mb-4">
                     <label class="form-label">
                         <i class="fa-solid fa-shield-halved me-2"></i>
-                        Apstiprināt paroli
+                        {{ __('messages.login_register.confirm_password') }}
                     </label>
                     <input type="password" name="password_confirmation" class="form-control" required>
                 </div>
 
                 <button type="submit" class="btn btn-event w-100">
-                    Reģistrēties
+                    {{ __('messages.register') }}
                 </button>
             </form>
 
             <div class="auth-footer">
-                <em>Jau ir konts?</em>
+                <em>{{ __('messages.login_register.already_registered') }}</em>
                 <a href="{{ route('login') }}">
-                    Pieslēgties
+                    {{ __('messages.login_register.login_here') }}
                 </a>
             </div>
 

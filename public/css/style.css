@@ -19,13 +19,29 @@ html{
 .navbar {
     box-shadow: 0 .1rem 1rem #7d57b1;
 }
+
 .navbar-brand:hover {
     color: #7d57b1 !important;
+    
 }
 
 .navbar-brand {
     color: #250947 !important;
     font-weight: 500;
+}
+.lang-link{
+    text-decoration:none;
+    color:#777;
+    font-weight:600;
+}
+
+.lang-link:hover{
+    color:#7d57b1;
+}
+
+.active-lang{
+    color:#7d57b1;
+    font-weight:700;
 }
 
 .btn-login, .btn-apply, .btn-second {
@@ -44,6 +60,12 @@ html{
     border-color: #7d57b1;
     color: white;
     font-weight: 500;
+}
+.settings{
+    color: #250947;
+}
+.settings:hover{
+    scale: 1.1;
 }
 
 .event-card {
@@ -152,7 +174,7 @@ html{
     padding: 6px 14px;
     border-radius: 20px;
     font-weight: 600;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     font-style: italic;
 }
 
@@ -264,16 +286,16 @@ html{
     padding: 15px 20px;
     border-radius: 5px;
     box-shadow: 0 5px 15px rgba(0,0,0,.2);
-    z-index: 3;
+    z-index: 5;
     font-size: 1.1rem;
 }
 
 .success-message {
-    background-color: #2bbc4d;
+    background-color: #2bbc4d !important;
 }
 
 .error-message {
-    background-color: #dc3545;
+    background-color: #dc3545 !important;
 }
 
 /*LOGIN*/
@@ -452,4 +474,177 @@ html{
     font-size: 3rem;
     color: #7d57b1;
     margin-bottom: 15px;
+}
+
+
+
+/*ADMIN*/
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 19%;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e2d4f0;
+    box-shadow: 6px 0 20px rgba(125, 87, 177, 0.18);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.admin-title {
+    color: #250947;
+    font-weight: 700;
+    font-size: 1.7rem;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.admin-user {
+    text-align: center;
+    background: #f7f3fb;
+    border: 1px solid #e2d4f0;
+    border-radius: 18px;
+    padding: 20px 12px;
+    margin-bottom: 28px;
+}
+
+.admin-avatar {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #7d57b1;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.admin-user p {
+    color: #250947;
+    font-weight: 700;
+    margin-bottom: 2px;
+    font-size: 1.1rem;
+}
+
+.admin-user small {
+    color: #7d57b1;
+    font-weight: 500;
+}
+
+.admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-menu a,
+.admin-main-link,
+.admin-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: #250947;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+}
+
+.admin-menu a:hover,
+.admin-main-link:hover {
+    background: #f7f3fb;
+    color: #7d57b1;
+}
+
+.admin-menu i,
+.admin-main-link i,
+.admin-logout i {
+    width: 22px;
+    color: #7d57b1;
+}
+
+.admin-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-main-link {
+    border: 1px solid #e2d4f0;
+}
+
+.admin-logout {
+    border: 1px solid #7d57b1;
+    color: #7d57b1;
+}
+
+.admin-logout:hover {
+    background: #7d57b1;
+    color: white;
+}
+
+.admin-logout:hover i {
+    color: white;
+}
+
+.admin-container{
+    margin-left: 20%;
+    padding: 1rem 2%;
+}
+
+/*ADMIN - EVENTS*/
+
+.admin-description{
+    font-size: 1rem;
+    font-weight: 500;
+    padding: .8rem;
+    background-color: #250947;
+    color: #fff;
+    margin-left: 19%;
+    text-align: center;
+}
+
+.admin-table-card {
+    background: white;
+    border: 1px solid #e2d4f0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(95, 59, 140, 0.12);
+    font-size: 1.05rem;
+}
+
+.admin-table thead th {
+    background-color: #f7f3fb;
+    color: #250947;
+    font-weight: 700;
+    border-bottom: 1px solid #e2d4f0;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #fcfaff;
+}
+
+.admin-table td,
+.admin-table th {
+    padding: 16px;
+}
+
+.btn-outline-purple {
+    border: 1px solid #7d57b1;
+    color: #7d57b1;
+}
+
+.btn-outline-purple:hover {
+    background-color: #7d57b1;
+    color: white;
 }

@@ -1,9 +1,9 @@
 <x-layout>
     <x-slot name="title">
-        Pieteikums - {{ $event->name }}
+        {{ __('messages.application') }} - {{ $event->name }}
     </x-slot>
     <a href="./" class="btn btn-second btn-outline-primary">
-        <i class="fa-solid fa-arrow-left"></i> Atpakaļ
+        <i class="fa-solid fa-arrow-left"></i> {{ __('messages.back') }}
     </a>
     <section class="apply-page">
         <div class="row g-4 align-items-stretch">
@@ -30,14 +30,14 @@
 
             <div class="col-lg-7">
                 <div class="apply-form-card">
-                    <h1>Pieteikt dejotājus</h1>
-                    <p class="apply-subtitle">Aizpildi informāciju par savu komandu.</p>
+                    <h1>{{ __('messages.apply_command') }}</h1>
+                    <p class="apply-subtitle">{{ __('messages.fill_info') }}</p>
 
                     <form method="POST" action="{{ route('applications.store', $event->id) }}">
                         @csrf
 
                         <div class="mb-3">
-                            <label for="team_name" class="form-label">Komandas nosaukums</label>
+                            <label for="team_name" class="form-label">{{ __('messages.team_name') }}</label>
                             <input type="text" name="team_name" id="team_name"
                                 class="form-control @error('team_name') is-invalid @enderror"
                                 value="{{ old('team_name') }}">
@@ -48,7 +48,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="participant_count" class="form-label">Dalībnieku skaits</label>
+                            <label for="participant_count" class="form-label">{{ __('messages.count') }}</label>
                             <input type="number" name="participant_count" id="participant_count" min="1"
                                 class="form-control @error('participant_count') is-invalid @enderror"
                                 value="{{ old('participant_count') }}">
@@ -59,10 +59,10 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="comment" class="form-label">Komentārs</label>
+                            <label for="comment" class="form-label">{{ __('messages.comment') }}</label>
                             <textarea name="comment" id="comment" rows="5"
                                 class="form-control @error('comment') is-invalid @enderror"
-                                placeholder="Papildu informācija par komandu...">{{ old('comment') }}</textarea>
+                                placeholder="{{ __('messages.more_info') }}">{{ old('comment') }}</textarea>
 
                             @error('comment')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -71,12 +71,12 @@
 
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-event">
-                                Nosūtīt pieteikumu
+                                {{ __('messages.send_application') }}
                             </button>
 
                             <a href="{{ route('events.show', $event->id) }}"
                                 class="btn btn-second btn-outline-secondary">
-                                Atpakaļ
+                                {{ __('messages.back') }}
                             </a>
                         </div>
                     </form>

@@ -12,7 +12,8 @@ class Event extends Model
         'event_category_id',
         'name',
         'location',
-        'description',
+        'description_lv',
+        'description_en',
         'image_url',
         'event_date',
         'is_registration_open',
@@ -30,4 +31,10 @@ class Event extends Model
     public function applications(){
         return $this->hasMany(Application::class, 'event_id');
     }
+    public function getDescriptionAttribute()
+{
+    return app()->getLocale() === 'en'
+        ? $this->description_en
+        : $this->description_lv;
+}
 }

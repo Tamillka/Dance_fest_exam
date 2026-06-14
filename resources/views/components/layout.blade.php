@@ -12,6 +12,7 @@
 
 <body>
     <x-navbar />
+    <x-success-message />
     <main class="container">
         {{ $slot }}
     </main>

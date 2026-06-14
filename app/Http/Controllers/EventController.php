@@ -16,6 +16,13 @@ class EventController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function adminIndex(Request $request){
+        $query = Event::with('category');
+        return view('admin.events.index', [
+            'events' => $query->get(),
+            'categories' => EventCategory::all(),
+        ]);
+    }
     public function index(Request $request){
         $query = Event::with('category');
 
@@ -67,7 +74,8 @@ class EventController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description_lv' => 'required|string',
+            'description_en' => 'required|string',
             'image_url' => 'nullable|url',
             'event_date' => 'required|date|after_or_equal:today',
             'is_registration_open' => 'required|boolean',
@@ -113,7 +121,8 @@ class EventController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description_lv' => 'required|string',
+            'description_en' => 'required|string',
             'image_url' => 'nullable|url',
             'event_date' => 'required|date|after_or_equal:today',
             'is_registration_open' => 'required|boolean',

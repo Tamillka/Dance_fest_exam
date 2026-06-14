@@ -56,23 +56,16 @@ class ApplicationController extends Controller
         ]);
 
         $status = ApplicationStatus::where('name', 'new')->first();
-         if ($event->event_date->isPast()) {
-
+        if ($event->event_date->isPast()) {
             return redirect()
                 ->route('events.show', $event)
-                ->with('error', 'Event already happened.');
+                ->with('error', 'Reģistrācija šim pasākumam ir beigusies.');
         }
         
          if (!$event->is_registration_open) {
             return redirect()
                 ->route('events.show', $event)
-                ->with('error', 'Registrations for this event are closed.');
-        }
-
-         if ($event->applications()->where('user_id', Auth::id())->exists()) {
-            return redirect()
-                ->route('events.show', $event)
-                ->with('error', 'You have already applied for this event.');
+                ->with('error', 'Reģistrācija šim pasākumam ir slēgta.');
         }
         try {
             Application::create([
