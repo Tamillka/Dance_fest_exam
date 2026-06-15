@@ -63,6 +63,8 @@ html{
 }
 .settings{
     color: #250947;
+    padding: 0 1.5rem 0 .3rem;
+    font-size: 1.15rem;
 }
 .settings:hover{
     scale: 1.1;
@@ -436,6 +438,15 @@ html{
     font-weight: 600;
     width: fit-content;
 }
+.status-badge-admin{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 600;
+}
 
 .status-new {
     background: #eadbfa;
@@ -647,4 +658,29 @@ html{
 .btn-outline-purple:hover {
     background-color: #7d57b1;
     color: white;
+}
+
+.admin-form-card{
+    max-width: 700px;
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid #e2d4f0;
+    box-shadow: 0 8px 25px rgba(95,59,140,.12);
+}
+
+.admin-form-card h2{
+    color:#5f3b8c;
+    font-weight:700;
+    margin-bottom:1.5rem;
+}
+
+.admin-form-card .form-label{
+    color:#250947;
+    font-weight:600;
+}
+
+.admin-form-card .form-control,
+.admin-form-card .form-select {
+    border-radius:10px;
 }

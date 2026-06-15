@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('event_categories', function (Blueprint $table) {
             $table->id();
+            $table->string('name_lv', 255)->unique();
+            $table->string('name_en', 255)->unique();
             $table->timestamps();
-            $table->string('name', 255)->unique();
         });
     }
 

@@ -7,11 +7,13 @@ use App\Models\User;
 
 class EventPolicy
 {
-    public function before(User $user, string $ability)
+    public function before(User $user, string $ability): bool|null
     {
         if ($user->isAdmin()) {
             return true;
         }
+
+        return null;
     }
 
     public function viewAny(?User $user): bool
@@ -26,16 +28,16 @@ class EventPolicy
 
     public function create(User $user): bool
     {
-        return false;
+        return $user->isAdmin();
     }
 
     public function update(User $user, Event $event): bool
     {
-        return false;
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Event $event): bool
     {
-        return false;
+        return $user->isAdmin();
     }
 }

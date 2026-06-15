@@ -101,7 +101,12 @@ class ApplicationController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $application = Application::with(['event.category', 'status', 'user'])
+        ->findOrFail($id);
+
+        $statuses = ApplicationStatus::all();
+
+        return view('admin.applications.edit', compact('application', 'statuses'));
     }
 
     /**
@@ -109,7 +114,17 @@ class ApplicationController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $application = Application::findOrFail($id);
+
+        $validated = $request->validate([
+            'application_status_id' => 'required|exists:application_statuses,id',
+        ]);
+
+        $application->update($validated);
+
+        return redirect()
+            ->route('admin.applications.index')
+            ->with('success', 'Pieteikuma statuss veiksmīgi atjaunināts!');
     }
 
     /**

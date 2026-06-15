@@ -46,6 +46,7 @@ Route::middleware(['auth', 'admin'])
     ->group(function () {
 
         Route::get('/', [EventController::class, 'index'])->name('home');
+        
         Route::get('/applications', [ApplicationController::class, 'adminIndex'])
             ->name('applications.index');
 
@@ -53,4 +54,10 @@ Route::middleware(['auth', 'admin'])
             ->name('events.index');
 
         Route::resource('categories', CategoriesController::class);
+
+        Route::get('/applications/{application}/edit', [ApplicationController::class, 'edit'])
+            ->name('applications.edit');
+
+        Route::put('/applications/{application}', [ApplicationController::class, 'update'])
+            ->name('applications.update');
     });

@@ -17,7 +17,7 @@
                 {{ __('messages.events') }}
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.categories.index') }}">
                 <i class="fa-solid fa-layer-group"></i>
                 Kategorijas
             </a>

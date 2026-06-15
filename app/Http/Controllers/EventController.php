@@ -63,7 +63,7 @@ class EventController extends Controller
             abort(403, 'Jums nav pieejas šai darbībai!');
         }
         $categories = EventCategory::all();
-        return view('events.create', compact('categories'));
+        return view('admin.events.create', compact('categories'));
     }
 
     /**
@@ -76,7 +76,7 @@ class EventController extends Controller
             'location' => 'required|string|max:255',
             'description_lv' => 'required|string',
             'description_en' => 'required|string',
-            'image_url' => 'nullable|url',
+            'image_url' => 'required|url',
             'event_date' => 'required|date|after_or_equal:today',
             'is_registration_open' => 'required|boolean',
             'event_category_id' => 'required|exists:event_categories,id',
@@ -87,7 +87,7 @@ class EventController extends Controller
 
         Event::create([...$validated]);
 
-        return redirect()->route('events.index')->with('success', 'Pasākums veiksmīgi izveidots!');
+        return redirect()->route('admin.events.index')->with('success', 'Pasākums veiksmīgi izveidots!');
     }
 
     /**
@@ -109,7 +109,7 @@ class EventController extends Controller
             abort(403, 'Jums nav pieejas šai darbībai!');
         }
         $categories = EventCategory::all();
-        return view('events.edit', compact('event', 'categories'));
+        return view('admin.events.edit', compact('event', 'categories'));
     }
 
     /**
@@ -123,7 +123,7 @@ class EventController extends Controller
             'location' => 'required|string|max:255',
             'description_lv' => 'required|string',
             'description_en' => 'required|string',
-            'image_url' => 'nullable|url',
+            'image_url' => 'required|url',
             'event_date' => 'required|date|after_or_equal:today',
             'is_registration_open' => 'required|boolean',
             'event_category_id' => 'required|exists:event_categories,id',
@@ -134,7 +134,7 @@ class EventController extends Controller
         }
         $event->update($validated);
 
-        return redirect()->route('events.index')->with('success', 'Pasākums veiksmīgi atjaunināts!');
+        return redirect()->route('admin.events.index')->with('success', 'Pasākums veiksmīgi atjaunināts!');
     }
 
     /**
@@ -147,7 +147,7 @@ class EventController extends Controller
             abort(403, 'Jums nav pieejas šai darbībai!');
         }
         $event->delete();
-        return redirect()->route('events.index')
+        return redirect()->route('admin.events.index')
             ->with('success', 'Event deleted successfully!');
     }
 }

@@ -39,7 +39,7 @@
                         <td>{{ $event->location }}</td>
                         <td>{{ $event->event_date->format('d.m.Y H:i') }}</td>
                         <td>
-                            {{ Str::limit($event->description, 70, '...') }}
+                            {{ Str::limit($event->description, 60, '...') }}
                         </td>
                         <td class="text-end">
                             <a href="{{ route('events.edit', $event->id) }}" class="btn btn-sm btn-outline-purple">

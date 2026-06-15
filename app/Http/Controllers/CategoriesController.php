@@ -12,8 +12,8 @@ class CategoriesController extends Controller
      */
     public function index()
     {
-        $categories = EventCategory::all();
-        return view('categories.index', compact('categories'));
+        $categories = EventCategory::orderBy('id')->get();
+        return view('admin.categories.index', compact('categories'));
     }
 
     /**
@@ -21,7 +21,7 @@ class CategoriesController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.categories.create');
     }
 
     /**
@@ -29,7 +29,16 @@ class CategoriesController extends Controller
      */
     public function store(Request $request)
     {
-        
+        $validated = $request->validate([
+            'name_lv' => 'required|string|max:255|unique:event_categories,name_lv',
+            'name_en' => 'required|string|max:255|unique:event_categories,name_en',
+        ]);
+
+        EventCategory::create($validated);
+
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Kategorija veiksmīgi izveidota!');
     }
 
     /**
@@ -37,7 +46,7 @@ class CategoriesController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return redirect()->route('admin.categories.index');
     }
 
     /**
@@ -45,7 +54,9 @@ class CategoriesController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $category = EventCategory::findOrFail($id);
+
+        return view('admin.categories.edit', compact('category'));
     }
 
     /**
@@ -53,7 +64,18 @@ class CategoriesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $category = EventCategory::findOrFail($id);
+
+        $validated = $request->validate([
+            'name_lv' => 'required|string|max:255|unique:event_categories,name_lv,' . $category->id,
+            'name_en' => 'required|string|max:255|unique:event_categories,name_en,' . $category->id,
+        ]);
+
+        $category->update($validated);
+
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Kategorija veiksmīgi atjaunināta!');
     }
 
     /**
@@ -61,6 +83,18 @@ class CategoriesController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $category = EventCategory::findOrFail($id);
+
+        if ($category->events()->exists()) {
+            return redirect()
+                ->route('admin.categories.index')
+                ->with('error', 'Šo kategoriju nevar dzēst, jo tai ir piesaistīti pasākumi.');
+        }
+
+        $category->delete();
+
+        return redirect()
+            ->route('admin.categories.index')
+            ->with('success', 'Kategorija veiksmīgi dzēsta!');
     }
 }

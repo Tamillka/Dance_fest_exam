@@ -1,0 +1,91 @@
+<x-admin-layout>
+    <x-slot name="title">
+        Rediģēt pasākumu
+    </x-slot>
+
+    <div class="admin-form-card">
+        <h2>Rediģēt pasākumu</h2>
+
+        <form action="{{ route('events.update', $event)}}" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div class="d-flex align-items-center gap-5">
+                <div class="mb-3 w-100">
+                    <label class="form-label">Nosaukums</label>
+                    <input type="text" name="name" class="form-control" value="{{ old('name', $event->name) }}">
+                    @error('name') <small class="text-danger">{{ $message }}</small> @enderror
+                </div>
+
+                <div class="mb-3 w-100">
+                    <label class="form-label">Kategorija</label>
+                    <select name="event_category_id" class="form-select">
+                        <option value="">Izvēlies kategoriju</option>
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}" @selected(old('event_category_id', $event->event_category_id) == $category->id)>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('event_category_id') <small class="text-danger">{{ $message }}</small> @enderror
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-5">
+                <div class="mb-3 w-100">
+                    <label class="form-label">Vieta</label>
+                    <input type="text" name="location" class="form-control"
+                        value="{{ old('location', $event->location) }}">
+                    @error('location') <small class="text-danger">{{ $message }}</small> @enderror
+                </div>
+
+                <div class="mb-3 w-100">
+                    <label class="form-label">Pasākuma datums</label>
+                    <input type="datetime-local" name="event_date" class="form-control"
+                        value="{{ old('event_date', $event->event_date) }}">
+                    @error('event_date') <small class="text-danger">{{ $message }}</small> @enderror
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Attēla URL</label>
+                <input type="url" name="image_url" class="form-control"
+                    value="{{ old('image_url', $event->image_url) }}">
+                @error('image_url') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Apraksts LV</label>
+                <textarea name="description_lv" class="form-control"
+                    rows="4">{{ old('description_lv', $event->description_lv) }}</textarea>
+                @error('description_lv') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description EN</label>
+                <textarea name="description_en" class="form-control"
+                    rows="4">{{ old('description_en', $event->description_en) }}</textarea>
+                @error('description_en') <small class="text-danger">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="form-check mb-4">
+                <input type="hidden" name="is_registration_open" value="0">
+                <input class="form-check-input" type="checkbox" name="is_registration_open" value="1"
+                    id="registrationOpen" @checked(old('is_registration_open', $event->is_registration_open))>
+
+                <label class="form-check-label" for="registrationOpen">
+                    Reģistrācija ir atvērta
+                </label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-event">
+                    Saglabāt
+                </button>
+
+                <a href="{{ route('admin.events.index') }}" class="btn btn-apply btn-outline-primary">
+                    Atcelt
+                </a>
+            </div>
+        </form>
+    </div>
+</x-admin-layout>
