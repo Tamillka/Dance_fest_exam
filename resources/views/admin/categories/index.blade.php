@@ -1,15 +1,15 @@
 <x-admin-layout>
     <x-slot name="title">
-        Admin - {{ __('messages.events') }}
+        Admin - {{ __('messages.categories') }}
     </x-slot>
 
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title">Pasākumu kategorijas</h1>
+        <h1 class="page-title">{{ __('messages.event_categories') }}</h1>
 
         <a href="{{ route('admin.categories.create') }}" class="btn btn-event">
             <i class="fa-solid fa-plus me-2"></i>
-            Pievienot kategoriju
+            {{ __('messages.add_category') }}
         </a>
     </div>
 
@@ -18,9 +18,9 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Nosaukums</th>
-                    <th>Izveidots</th>
-                    <th class="text-end">Darbības</th>
+                    <th>{{ __('messages.name') }}</th>
+                    <th>{{ __('messages.created_at') }}</th>
+                    <th class="text-end">{{ __('messages.activities') }}</th>
                 </tr>
             </thead>
 

@@ -1,6 +1,6 @@
 <aside class="admin-sidebar">
     <div>
-        <h1 class="admin-title">Administrēšana</h1>
+        <h1 class="admin-title">{{ __('messages.admin') }}</h1>
 
         <div class="admin-user">
             <div class="admin-avatar">
@@ -8,7 +8,7 @@
             </div>
 
             <p>{{ auth()->user()->name }}</p>
-            <small>Administrators</small>
+            <small>{{ __('messages.admin_role') }}</small>
         </div>
 
         <nav class="admin-menu">
@@ -19,12 +19,12 @@
 
             <a href="{{ route('admin.categories.index') }}">
                 <i class="fa-solid fa-layer-group"></i>
-                Kategorijas
+                {{ __('messages.categories') }}
             </a>
 
             <a href="{{ route('admin.applications.index') }}">
                 <i class="fa-solid fa-clipboard-list"></i>
-                Pieteikumi
+                {{ __('messages.applications') }}
             </a>
         </nav>
     </div>
@@ -32,7 +32,7 @@
     <div class="admin-bottom">
         <a href="{{ route('events.index') }}" class="admin-main-link">
             <i class="fa-solid fa-house"></i>
-            Main site
+            {{ __('messages.main') }}
         </a>
 
         <form action="{{ route('logout') }}" method="POST">

@@ -5,11 +5,11 @@
 
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title">Pasākumi</h1>
+        <h1 class="page-title">{{ __('messages.events') }}</h1>
 
         <a href="{{ route('events.create') }}" class="btn btn-event">
             <i class="fa-solid fa-plus me-2"></i>
-            Pievienot pasākumu
+            {{ __('messages.add_event') }}
         </a>
     </div>
 
@@ -18,11 +18,11 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Nosaukums</th>
-                    <th>Vieta</th>
-                    <th>Datums</th>
-                    <th>Apraksts</th>
-                    <th class="text-end">Darbības</th>
+                    <th>{{ __('messages.name') }}</th>
+                    <th>{{ __('messages.location') }}</th>
+                    <th>{{ __('messages.date') }}</th>
+                    <th>{{ __('messages.desc') }}</th>
+                    <th class="text-end">{{ __('messages.activities') }}</th>
                 </tr>
             </thead>
 

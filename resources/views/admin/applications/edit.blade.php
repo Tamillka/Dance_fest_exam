@@ -1,33 +1,33 @@
 <x-admin-layout>
     <x-slot name="title">
-        Rediģēt pieteikumu
+        {{ __('messages.edit_app') }}
     </x-slot>
 
     <div class="admin-form-card">
-        <h2>Rediģēt pieteikumu #{{ $application->id }}</h2>
+        <h2>{{ __('messages.edit_app') }} #{{ $application->id }}</h2>
 
         <div class="mb-3">
-            <strong>Pasākums:</strong>
+            <strong>{{ __('messages.event') }}:</strong>
             {{ $application->event->name }}
         </div>
 
         <div class="mb-3">
-            <strong>Lietotājs:</strong>
+            <strong>{{ __('messages.user') }}:</strong>
             {{ $application->user->name }} — {{ $application->user->email }}
         </div>
 
         <div class="mb-3">
-            <strong>Komanda:</strong>
+            <strong>{{ __('messages.team') }}:</strong>
             {{ $application->team_name }}
         </div>
 
         <div class="mb-3">
-            <strong>Dalībnieku skaits:</strong>
+            <strong>{{ __('messages.count') }}:</strong>
             {{ $application->participant_count }}
         </div>
 
         <div class="mb-4">
-            <strong>Komentārs:</strong>
+            <strong>{{ __('messages.comment') }}:</strong>
             <p>{{ $application->comment ?? 'Nav komentāra.' }}</p>
         </div>
 
@@ -36,7 +36,7 @@
             @method('PUT')
 
             <div class="mb-4">
-                <label class="form-label">Statuss</label>
+                <label class="form-label">{{ __('messages.status') }}</label>
 
                 <select name="application_status_id" class="form-select">
                     @foreach($statuses as $status)
@@ -53,11 +53,11 @@
 
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-event">
-                    Saglabāt
+                    {{ __('messages.save') }}
                 </button>
 
                 <a href="{{ route('admin.applications.index') }}" class="btn btn-outline-secondary">
-                    Atcelt
+                    {{ __('messages.cancel') }}
                 </a>
             </div>
         </form>

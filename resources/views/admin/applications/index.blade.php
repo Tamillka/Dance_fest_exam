@@ -4,7 +4,7 @@
     </x-slot>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="page-title">Pieteikumi deju pasākumiem</h1>
+        <h1 class="page-title">{{ __('messages.app_for_events') }}</h1>
     </div>
 
     <div class="admin-table-card">
@@ -12,13 +12,13 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Pasākums</th>
-                    <th>Lietotājs</th>
-                    <th>Komanda</th>
-                    <th>Dalībnieki</th>
-                    <th>Statuss</th>
-                    <th>Izveidots</th>
-                    <th class="text-end">Darbības</th>
+                    <th>{{ __('messages.event') }}</th>
+                    <th>{{ __('messages.user') }}</th>
+                    <th>{{ __('messages.team') }}</th>
+                    <th>{{ __('messages.participants') }}</th>
+                    <th>{{ __('messages.status') }}</th>
+                    <th>{{ __('messages.created_at') }}</th>
+                    <th class="text-end">{{ __('messages.activities') }}</th>
                 </tr>
             </thead>
 
