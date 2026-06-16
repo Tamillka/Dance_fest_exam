@@ -6,7 +6,7 @@
     <div class="admin-form-card">
         <h2>{{ __('messages.edit_event') }}</h2>
 
-        <form action="{{ route('events.update', $event)}}" method="POST">
+        <form action="{{ route('events.update', $event)}}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -46,11 +46,23 @@
                 </div>
             </div>
 
+            @if($event->image_path)
+                <div class="mb-3">
+                    <label class="form-label">{{ __('messages.current') }}</label><br>
+
+                    <img src="{{ asset('storage/' . $event->image_path) }}" alt="{{ $event->name }}"
+                        style="max-width: 260px; border-radius: 12px;">
+                </div>
+            @endif
+
             <div class="mb-3">
-                <label class="form-label">{{ __('messages.image') }}</label>
-                <input type="url" name="image_url" class="form-control"
-                    value="{{ old('image_url', $event->image_url) }}">
-                @error('image_url') <small class="text-danger">{{ $message }}</small> @enderror
+                <label class="form-label">{{ __('messages.change_img') }}</label>
+
+                <input type="file" name="image" class="form-control" accept="image/*">
+
+                @error('image')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
             </div>
 
             <div class="mb-3">

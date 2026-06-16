@@ -2,14 +2,16 @@
     <x-slot name="title">
         {{ __('messages.application') }} - {{ $event->name }}
     </x-slot>
-    <a href="./" class="btn btn-second btn-outline-primary">
+    <a href="./" class="btn btn-second btn-outline-primary marg-t">
         <i class="fa-solid fa-arrow-left"></i> {{ __('messages.back') }}
     </a>
     <section class="apply-page">
         <div class="row g-4 align-items-stretch">
             <div class="col-lg-5">
                 <div class="apply-event-card">
-                    <img src="{{ $event->image_url }}" alt="{{ $event->name }}" class="apply-event-image">
+
+                    <img src="{{ asset('storage/' . $event->image_path) }}" alt="{{ $event->name }}"
+                        class="apply-event-image">
 
                     <div class="apply-event-content">
                         <span class="event-category">{{ $event->category->name }}</span>

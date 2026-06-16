@@ -61,4 +61,5 @@
             </tbody>
         </table>
     </div>
+    <a href="{{ route('admin.events.deleted') }}" class="btn btn-event mt-3">{{ __('messages.deleted_events') }}</a>
 </x-admin-layout>

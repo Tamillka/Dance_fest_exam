@@ -2,13 +2,14 @@
     <x-slot name="title">
         {{ $event->name }}
     </x-slot>
-    <a href="./" class="btn btn-second btn-outline-primary">
+    <a href="./" class="btn btn-second btn-outline-primary marg-t">
         <i class="fa-solid fa-arrow-left"></i> {{ __('messages.back') }}
     </a>
     <section class="event-show">
         <div class="row g-4 align-items-start">
             <div class="col-lg-6">
-                <img src="{{ $event->image_url }}" alt="{{ $event->name }}" class="event-show-image">
+                <img src="{{ asset('storage/' . $event->image_path) }}" alt="{{ $event->name }}"
+                    class="event-show-image">
             </div>
 
             <div class="col-lg-6">

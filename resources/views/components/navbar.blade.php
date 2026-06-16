@@ -3,7 +3,7 @@
         <img src="{{ asset('images/Dancelogo.png') }}" alt="Dance Fest Logo" class="logo">
         <div class="d-flex align-items-center gap-3">
             <a class="navbar-brand" href="{{ route('events.index') }}">{{ __('messages.events') }}</a>
-            <a class="navbar-brand" href="#jaunumi">{{ __('messages.news') }}</a>
+            <a class="navbar-brand" href="./#aboutus">{{ __('messages.about') }}</a>
             <a class="navbar-brand" href="#kontakti">{{ __('messages.contacts') }}</a>
             @auth
                 <a class="navbar-brand" href="{{ route('applications.index') }}">{{ __('messages.applications') }}</a>

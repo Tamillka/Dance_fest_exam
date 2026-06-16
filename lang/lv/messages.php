@@ -87,5 +87,18 @@ return [
      'event_date' => 'Pasākuma datums',
      'image' => 'Attēls',
      'edit_event' => 'Rediģēt pasākumu',
+     'deleted_events' => 'Izdzēstie pasākumi',
+     'restore' => 'Atjaunot',
+     'current' => 'Pašreizējais attēls',
+     'change_img' => 'Mainīt bildi',
+     'about' => 'Par mums',
+     'footer_desc' => 'Platforma deju pasākumiem, konkursiem un festivāliem visā Baltijā.',
+     'links' => 'Navigācija',
+     'dalibniekiem' => 'Dalībniekiem',
+     'my_app' => 'Mani pieteikumi',
+     'goal' => 'Mūsu mērķis',
+     'about_h2' => 'Deja ir vairāk nekā kustība - tā ir kopiena.',
+     'about_desc' => 'Mēs apvienojam dejotājus, trenerus un komandas, organizējot konkursus, festivālus un meistarklases visā Baltijā. Mūsu mērķis ir radīt vietu, kur talants satiek iespējas.',
+     'year' => 'Gadu pieredze',
 
 ];

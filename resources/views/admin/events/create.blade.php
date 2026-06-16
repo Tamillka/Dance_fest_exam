@@ -6,7 +6,7 @@
     <div class="admin-form-card">
         <h2>{{ __('messages.add_event') }}</h2>
 
-        <form action="{{ route('events.store') }}" method="POST">
+        <form action="{{ route('events.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="d-flex align-items-center gap-5">
@@ -45,8 +45,10 @@
 
             <div class="mb-3">
                 <label class="form-label">{{ __('messages.image') }}</label>
-                <input type="url" name="image_url" class="form-control" value="{{ old('image_url') }}">
-                @error('image_url') <small class="text-danger">{{ $message }}</small> @enderror
+                <input type="file" name="image" class="form-control" accept="image/*">
+                @error('image')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
             </div>
 
             <div class="mb-3">

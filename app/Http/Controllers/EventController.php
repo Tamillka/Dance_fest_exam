@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\EventCategory;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -76,16 +77,19 @@ class EventController extends Controller
             'location' => 'required|string|max:255',
             'description_lv' => 'required|string',
             'description_en' => 'required|string',
-            'image_url' => 'required|url',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'event_date' => 'required|date|after_or_equal:today',
             'is_registration_open' => 'required|boolean',
             'event_category_id' => 'required|exists:event_categories,id',
         ]);
-        if (request()->user()->cannot('create', Event::class)) {
-            abort(403, 'Jums nav pieejas šai darbībai!');
+
+        if ($request->hasFile('image')) {
+            $validated['image_path'] = $request->file('image')->store('events', 'public');
         }
 
-        Event::create([...$validated]);
+        unset($validated['image']);
+
+        Event::create($validated);
 
         return redirect()->route('admin.events.index')->with('success', 'Pasākums veiksmīgi izveidots!');
     }
@@ -123,15 +127,22 @@ class EventController extends Controller
             'location' => 'required|string|max:255',
             'description_lv' => 'required|string',
             'description_en' => 'required|string',
-            'image_url' => 'required|url',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'event_date' => 'required|date|after_or_equal:today',
             'is_registration_open' => 'required|boolean',
             'event_category_id' => 'required|exists:event_categories,id',
         ]);
 
-        if (request()->user()->cannot('update', $event)) {
-            abort(403, 'Jums nav pieejas šai darbībai!');
+        if ($request->hasFile('image')) {
+            if ($event->image_path) {
+                Storage::disk('public')->delete($event->image_path);
+            }
+
+            $validated['image_path'] = $request->file('image')->store('events', 'public');
         }
+
+        unset($validated['image']);
+
         $event->update($validated);
 
         return redirect()->route('admin.events.index')->with('success', 'Pasākums veiksmīgi atjaunināts!');
@@ -148,6 +159,25 @@ class EventController extends Controller
         }
         $event->delete();
         return redirect()->route('admin.events.index')
-            ->with('success', 'Event deleted successfully!');
+            ->with('success', 'Pasākums veiksmīgi dzēsts!');
+    }
+
+    public function deleted()
+    {
+        $events = Event::onlyTrashed()
+            ->with('category')
+            ->latest('deleted_at')
+            ->get();
+
+        return view('admin.events.deleted', compact('events'));
+    }   
+
+    public function restore(string $id)
+    {
+        $event = Event::onlyTrashed()->findOrFail($id);
+        $event->restore();
+        return redirect()
+            ->route('admin.events.deleted')
+            ->with('success', 'Pasākums veiksmīgi atjaunots!');
     }
 }

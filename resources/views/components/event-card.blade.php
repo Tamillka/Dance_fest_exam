@@ -1,5 +1,6 @@
 <div class="card event-card h-100">
-    <img src="{{ $event->image_url }}" class="card-img-top event-image" alt="{{ $event->name }}">
+
+    <img src="{{ asset('storage/' . $event->image_path) }}" alt="{{ $event->name }}" class=" card-img-top event-image">
 
     <div class="card-body d-flex flex-column">
         <h5 class="card-title">{{ $event->name }}</h5>

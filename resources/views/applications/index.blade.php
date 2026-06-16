@@ -2,7 +2,7 @@
     <x-slot name="title">
         {{ __('messages.my_applications') }}
     </x-slot>
-    <h1 class="page-title mb-4">{{ __('messages.my_applications') }}</h1>
+    <h1 class="page-title mb-4 head-pieteikumi">{{ __('messages.my_applications') }}</h1>
 
     @if($applications->isEmpty())
         <div class="empty-applications">

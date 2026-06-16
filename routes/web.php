@@ -60,4 +60,10 @@ Route::middleware(['auth', 'admin'])
 
         Route::put('/applications/{application}', [ApplicationController::class, 'update'])
             ->name('applications.update');
+
+        Route::get('/events/deleted', [EventController::class, 'deleted'])
+            ->name('events.deleted');
+
+        Route::patch('/events/{id}/restore', [EventController::class, 'restore'])
+            ->name('events.restore');
     });

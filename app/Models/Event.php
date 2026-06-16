@@ -5,16 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\EventCategory;
 use App\Models\Application;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Event extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'event_category_id',
         'name',
         'location',
         'description_lv',
         'description_en',
-        'image_url',
+        'image_path',
         'event_date',
         'is_registration_open',
     ];
