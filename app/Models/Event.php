@@ -34,9 +34,9 @@ class Event extends Model
         return $this->hasMany(Application::class, 'event_id');
     }
     public function getDescriptionAttribute()
-{
-    return app()->getLocale() === 'en'
-        ? $this->description_en
-        : $this->description_lv;
-}
+    {
+        return app()->getLocale() === 'en'
+            ? $this->description_en
+            : $this->description_lv;
+    }
 }

@@ -86,7 +86,6 @@ class EventController extends Controller
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('events', 'public');
         }
-
         unset($validated['image']);
 
         Event::create($validated);

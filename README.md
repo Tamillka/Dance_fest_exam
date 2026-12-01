@@ -1,58 +1,131 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💃 Dance Fest — Dance Festival Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+![DDEV](https://img.shields.io/badge/DDEV-00A9E0?style=for-the-badge)
 
-## About Laravel
+## 📖 About the Project
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Dance Fest** is a web application for managing dance festivals, events, and team participation applications. Developed as part of a university examination, the project focuses on **backend development**, business logic, database management, and role-based access control using Laravel and the MVC architectural pattern.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![Dance Fest — About Us](screenshots/about.webp)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Key Features
 
-## Learning Laravel
+### Administration Panel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Event and category management (CRUD operations)
+- Image uploads and bilingual event descriptions
+- Soft deletion and restoration of events
+- Application review and status management (New, Approved, Rejected)
+- Role-based access control
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### User Interface
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- User registration and authentication
+- Event browsing, category and date filtering, and sorting
+- Individual event details
+- Team participation applications
+- Personal application history and status tracking
+- English and Latvian localization
 
-## Agentic Development
+## ⚙️ Backend Implementation
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- MVC architecture, routing, and middleware
+- Relational database design, migrations, and model relationships
+- Eloquent ORM and CRUD operations
+- Authentication, authorization, and server-side validation
+- Application status workflow and soft deletes
 
-```bash
-composer require laravel/boost --dev
+## 💻 Tech Stack
 
-php artisan boost:install
-```
+| Technology | Purpose |
+| :--- | :--- |
+| PHP | Server-side programming |
+| Laravel | Backend framework |
+| MariaDB | Relational database |
+| Eloquent ORM | Database interaction |
+| Blade | Template engine |
+| HTML & CSS | User interface |
+| Composer | Dependency management |
+| DDEV | Local development environment |
+| Git & GitHub | Version control |
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 📸 Screenshots
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Administration Panel
 
-## Code of Conduct
+#### Event Management
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Create, edit, and delete events, with access to deleted records for restoration.
 
-## Security Vulnerabilities
+![Event management](screenshots/admin-events.webp)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### Event Creation & Editing
 
-## License
+Create and update events with category selection, date and location, image uploads, bilingual descriptions, and registration availability.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<table>
+<tr><th>Create Event</th><th>Edit Event</th></tr>
+<tr><td width="50%"><img src="screenshots/admin-event-create.webp" alt="Create event form"></td><td width="50%"><img src="screenshots/admin-event-edit.webp" alt="Edit event form"></td></tr>
+</table>
+
+#### Application Management
+
+Review submitted applications and manage their approval status.
+
+![Application management](screenshots/admin-applications.webp)
+
+#### Application Status Editor
+
+Update the status of an individual participation application.
+
+![Application status editor](screenshots/admin-application-edit.webp)
+
+### User Interface
+
+#### Events Catalog
+
+Browse events and filter by category and date range, with sorting options.
+
+![Events catalog](screenshots/events.webp)
+
+<table>
+<tr><th>Event Details</th><th>Team Application Form</th></tr>
+<tr><td width="50%"><img src="screenshots/event-details.webp" alt="Event details"></td><td width="50%"><img src="screenshots/application-form.webp" alt="Team application form"></td></tr>
+</table>
+
+#### My Applications
+
+Track submitted applications, team details, and current statuses.
+
+![My applications](screenshots/my-applications.webp)
+
+*Screenshots from the local development environment. Account details in administrative application records have been redacted for privacy.*
+
+---
+
+## 🎯 Project Objectives
+
+The primary objective was to demonstrate practical backend development skills through a functional database-driven application, with particular emphasis on server-side logic, data relationships, user access, and administrative workflows.
+
+## 🚀 Project Availability
+
+The application is configured for local development using DDEV. No publicly hosted live demo is available. The source code and screenshots are provided for portfolio purposes and review.
+
+## 📌 Project Information
+
+| | |
+| :--- | :--- |
+| **Project Type** | University Examination Project |
+| **Main Focus** | Backend Development |
+| **Architecture** | MVC |
+| **Languages** | English, Latvian |
+| **Deployment** | Local only |
+
+## 👩‍💻 Author
+
+Developed by [Tamillka](https://github.com/Tamillka).
