@@ -4,6 +4,7 @@
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
 ![DDEV](https://img.shields.io/badge/DDEV-00A9E0?style=for-the-badge)
+<<<<<<< HEAD
 
 ## 📖 About the Project
 
@@ -40,17 +41,17 @@
 
 ## 💻 Tech Stack
 
-| Technology | Purpose |
-| :--- | :--- |
-| PHP | Server-side programming |
-| Laravel | Backend framework |
-| MariaDB | Relational database |
-| Eloquent ORM | Database interaction |
-| Blade | Template engine |
-| HTML & CSS | User interface |
-| Composer | Dependency management |
-| DDEV | Local development environment |
-| Git & GitHub | Version control |
+| Technology   | Purpose                       |
+| :----------- | :---------------------------- |
+| PHP          | Server-side programming       |
+| Laravel      | Backend framework             |
+| MariaDB      | Relational database           |
+| Eloquent ORM | Database interaction          |
+| Blade        | Template engine               |
+| HTML & CSS   | User interface                |
+| Composer     | Dependency management         |
+| DDEV         | Local development environment |
+| Git & GitHub | Version control               |
 
 ---
 
@@ -104,7 +105,7 @@ Track submitted applications, team details, and current statuses.
 
 ![My applications](screenshots/my-applications.webp)
 
-*Screenshots from the local development environment. Account details in administrative application records have been redacted for privacy.*
+_Screenshots from the local development environment. Account details in administrative application records have been redacted for privacy._
 
 ---
 
@@ -118,11 +119,13 @@ The application is configured for local development using DDEV. No publicly host
 
 ## 📌 Project Information
 
-| | |
-| :--- | :--- |
+|                  |                                |
+| :--------------- | :----------------------------- |
 | **Project Type** | University Examination Project |
-| **Main Focus** | Backend Development |
-| **Architecture** | MVC |
+| **Main Focus**   | Backend Development            |
+| **Architecture** | MVC                            |
+
+<<<<<<< HEAD
 | **Languages** | English, Latvian |
 | **Deployment** | Local only |
 
