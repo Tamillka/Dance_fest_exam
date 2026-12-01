@@ -1,58 +1,139 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💃 Dance Fest — Dance Festival Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+![DDEV](https://img.shields.io/badge/DDEV-00A9E0?style=for-the-badge)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
-## About Laravel
+## 📖 About the Project
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Dance Fest** is a web application designed to manage dance
+festivals, events, and team participation applications.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project was developed as part of a university examination,
+with a primary focus on **backend development**, server-side
+business logic, database management, authentication, and
+authorization.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The application is built with Laravel and follows the MVC
+architectural pattern, providing separate functionality for
+regular users and administrators.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Key Features
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 👤 User Functionality
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- User registration and authentication
+- Browsing available dance events
+- Event filtering and sorting
+- Submitting dance team participation applications
+- Tracking application statuses
+- Multilingual interface (English and Latvian)
 
-## Agentic Development
+### 🛠️ Administrator Functionality
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Administrative dashboard
+- Event management (CRUD operations)
+- Category management
+- Participant application management
+- Image uploading and storage
+- Soft deletion and restoration of events
+- Role-based access control
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
-```
+## ⚙️ Backend Implementation
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+The project demonstrates practical backend development skills,
+including:
 
-## Contributing
+- **MVC Architecture** — separation of application logic,
+  data models, and presentation
+- **Database Management** — relational database structure,
+  migrations, and model relationships
+- **Eloquent ORM** — database queries and data manipulation
+- **Authentication & Authorization** — user authentication
+  and role-based permissions
+- **Data Validation** — server-side form validation
+- **CRUD Operations** — creating, reading, updating,
+  and deleting records
+- **Routing & Middleware** — request handling and access control
+- **Soft Deletes** — record deletion and restoration
+- **Localization** — multilingual application support
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 💻 Tech Stack
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Technology | Purpose |
+| :--- | :--- |
+| PHP | Server-side programming |
+| Laravel | Backend framework |
+| MariaDB | Relational database |
+| Eloquent ORM | Database interaction |
+| Blade | Template engine |
+| HTML & CSS | User interface |
+| Composer | Dependency management |
+| DDEV | Local development environment |
+| Git & GitHub | Version control |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🎯 Project Objectives
 
-## License
+The main objective of this project was to apply theoretical
+knowledge in practice by developing a functional web application
+with structured backend logic.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The primary focus was placed on:
+
+- Backend architecture
+- Database integration
+- Business logic implementation
+- User authentication and access management
+- Administrative functionality
+- Code organization and maintainability
+
+While the application includes a user interface, visual design
+was not the primary focus of this examination project.
+
+---
+
+## 🚀 Project Availability
+
+> This project was developed as a university examination
+> project and is configured to run in a local development
+> environment using DDEV.
+
+The application runs on **localhost** and does not currently
+have a publicly hosted live demo.
+
+The source code is available in this repository for review.
+
+---
+
+## 📌 Project Information
+
+| | |
+| :--- | :--- |
+| **Project Type** | University Examination Project |
+| **Main Focus** | Backend Development |
+| **Architecture** | MVC |
+| **Development Environment** | DDEV / Localhost |
+| **Supported Languages** | English, Latvian |
+| **Deployment** | Local only |
+
+---
+
+## 👩‍💻 Author
+
+Developed by [Tamillka](https://github.com/Tamillka)
+as part of a university examination project.
+
+---
+
+*An academic project focused on practical backend development
+and web application architecture.*
